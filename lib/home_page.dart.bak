@@ -1,0 +1,345 @@
+import 'package:flutter/material.dart';
+
+class HomePage extends StatelessWidget {
+  const HomePage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Tutorly'),
+        centerTitle: false,
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black87,
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.notifications_none),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: CircleAvatar(
+              backgroundColor: Colors.blue.shade100,
+              child: const Icon(Icons.person, color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+      drawer: Drawer(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DrawerHeader(
+                decoration: BoxDecoration(color: Colors.blue.shade600),
+                child: const Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Text(
+                    'Tutorly',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.home),
+                title: const Text('Home'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.person),
+                title: const Text('My Profile'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.calendar_today),
+                title: const Text('Bookings'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.message),
+                title: const Text('Messages'),
+              ),
+              const Spacer(),
+              ListTile(
+                leading: const Icon(Icons.settings),
+                title: const Text('Settings'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.logout),
+                title: const Text('Sign out'),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SearchHero(),
+              const SizedBox(height: 16),
+              const Text(
+                'Popular subjects',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 48,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: const [
+                    SizedBox(width: 4),
+                    _SubjectChip(label: 'Math'),
+                    SizedBox(width: 8),
+                    _SubjectChip(label: 'Physics'),
+                    SizedBox(width: 8),
+                    _SubjectChip(label: 'Chemistry'),
+                    SizedBox(width: 8),
+                    _SubjectChip(label: 'English'),
+                    SizedBox(width: 8),
+                    _SubjectChip(label: 'Biology'),
+                    SizedBox(width: 8),
+                    _SubjectChip(label: 'Coding'),
+                    SizedBox(width: 8),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Featured tutors',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 220,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: List.generate(
+                    5,
+                    (i) => Padding(
+                      padding: const EdgeInsets.only(right: 12.0),
+                      child: _TutorCard(
+                        name: [
+                          'Aisha',
+                          'Daniel',
+                          'Priya',
+                          'Liam',
+                          'Sofia',
+                        ][i % 5],
+                        subject: [
+                          'Math',
+                          'Physics',
+                          'English',
+                          'Coding',
+                          'Biology',
+                        ][i % 5],
+                        rate: 25 + i * 5,
+                        rating: 4.5 - (i * 0.2),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Why Tutorly?',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Card(
+                elevation: 1,
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Text(
+                        'Verified tutors',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      SizedBox(height: 6),
+                      Text(
+                        'All tutors are background-checked and certified in their subjects.',
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        'Flexible scheduling',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      SizedBox(height: 6),
+                      Text(
+                        'Book sessions at times that suit you, with easy rescheduling.',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {},
+        label: const Text('Find a tutor'),
+        icon: const Icon(Icons.search),
+      ),
+    );
+  }
+}
+
+class _SearchHero extends StatelessWidget {
+  const _SearchHero({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Find the perfect tutor',
+          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'Expert tutors for every subject, online or in-person',
+          style: TextStyle(color: Colors.black54),
+        ),
+        const SizedBox(height: 12),
+        Material(
+          elevation: 2,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: Colors.white,
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.search, color: Colors.black54),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: 'Search subjects, tutors, or topics',
+                      border: InputBorder.none,
+                    ),
+                    onSubmitted: (q) {},
+                  ),
+                ),
+                TextButton(onPressed: () {}, child: const Text('Advanced')),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SubjectChip extends StatelessWidget {
+  final String label;
+  const _SubjectChip({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChoiceChip(label: Text(label), selected: false, onSelected: (_) {});
+  }
+}
+
+class _TutorCard extends StatelessWidget {
+  final String name;
+  final String subject;
+  final double rating;
+  final int rate;
+  const _TutorCard({
+    required this.name,
+    required this.subject,
+    required this.rating,
+    required this.rate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 200,
+      child: Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 26,
+                    backgroundColor: Colors.blue.shade200,
+                    child: Text(
+                      name[0],
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          name,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          subject,
+                          style: const TextStyle(color: Colors.black54),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.star, size: 16, color: Colors.amber),
+                      const SizedBox(width: 4),
+                      Text(rating.toStringAsFixed(1)),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '\$$rate/hr',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 6),
+                      SizedBox(
+                        width: 90,
+                        child: ElevatedButton(
+                          onPressed: () {},
+                          child: const Text('Book'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
