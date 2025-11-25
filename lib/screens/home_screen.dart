@@ -2,7 +2,9 @@
 import 'package:flutter/material.dart';
 import '../services/local_data_service.dart';
 import '../models/tutor_model.dart';
+import 'filter_and_search_screen.dart';
 import 'connect_screen.dart';
+
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -39,7 +41,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   void _onFindTutor() {
     // navigate to Connect screen (matching)
-    Navigator.push(context, MaterialPageRoute(builder: (_) => ConnectScreen()));
+    Navigator.push(context, MaterialPageRoute(builder: (_) => FilterSearchScreen()));
+
   }
 
   @override
