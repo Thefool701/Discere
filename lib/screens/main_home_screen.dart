@@ -5,6 +5,7 @@ import '../bottom_screens/profile_screen.dart';
 import '../bottom_screens/settings_screen.dart';
 import '../bottom_screens/connect_screen.dart';
 import '../bottom_screens/sessions_screen.dart';
+
 class MainHomeScreen extends StatefulWidget {
   @override
   _MainHomeScreenState createState() => _MainHomeScreenState();
@@ -31,13 +32,13 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Noted'),
+        title: const Text('Discere'),
       ),
       body: widgetOptions.elementAt(_selectedIndex),
       bottomNavigationBar: BottomNavigationBar(
         showSelectedLabels: true,
-        showUnselectedLabels: true,
-        type: BottomNavigationBarType.fixed,
+      showUnselectedLabels: true,
+      type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.amber,
         unselectedItemColor: Colors.blueGrey,
         items: const <BottomNavigationBarItem>[
