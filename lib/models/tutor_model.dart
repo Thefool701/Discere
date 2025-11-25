@@ -1,12 +1,16 @@
+// lib/models/tutor_model.dart
 class TutorModel {
   final String id;
   final String name;
   final String profilePictureUrl;
-  final List<String> subjects; // e.g. ["Math","Physics"]
-  final List<String> availability; // e.g. ["Mon morning","Tue afternoon"]
-  final double rating; // 0.0 - 5.0
-  final double pricePerHour; // in local currency
-  final bool volunteer; // true if offers free sessions
+  final List<String> subjects;
+  final List<String> availability;
+  final double rating;
+  final double pricePerHour;
+  final bool volunteer;
+
+  // NEW:
+  final String university;
 
   TutorModel({
     required this.id,
@@ -16,6 +20,33 @@ class TutorModel {
     required this.availability,
     required this.rating,
     required this.pricePerHour,
-    this.volunteer = false,
+    required this.volunteer,
+    required this.university,
   });
+
+  Map<String, dynamic> toMap() => {
+    'id': id,
+    'name': name,
+    'profilePictureUrl': profilePictureUrl,
+    'subjects': subjects,
+    'availability': availability,
+    'rating': rating,
+    'pricePerHour': pricePerHour,
+    'volunteer': volunteer,
+    'university': university,
+  };
+
+  factory TutorModel.fromMap(Map<String, dynamic> map) {
+    return TutorModel(
+      id: map['id'],
+      name: map['name'],
+      profilePictureUrl: map['profilePictureUrl'],
+      subjects: List<String>.from(map['subjects']),
+      availability: List<String>.from(map['availability']),
+      rating: map['rating'],
+      pricePerHour: map['pricePerHour'],
+      volunteer: map['volunteer'],
+      university: map['university'],
+    );
+  }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../services/local_data_service.dart';
 import '../models/tutor_model.dart';
 import 'filter_and_search_screen.dart';
-import 'connect_screen.dart';
 
 
 class HomeScreen extends StatefulWidget {

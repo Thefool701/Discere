@@ -1,7 +1,6 @@
 // lib/screens/profile_screen.dart
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
-import '../services/local_storage_service.dart';
 
 class ProfileScreen extends StatefulWidget {
   @override
@@ -9,55 +8,97 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  final _name = TextEditingController();
-  final _email = TextEditingController();
-  String _role = 'student';
-  bool _loading = true;
+  UserModel? _user;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadUser();
   }
 
-  Future<void> _load() async {
-    final p = await LocalStorageService.loadProfile();
-    if (p != null) {
-      _name.text = p.name;
-      _email.text = p.email;
-      _role = p.role;
-    }
-    setState(() => _loading = false);
-  }
-
-  Future<void> _save() async {
-    final user = UserModel(uid: 'local', name: _name.text.trim(), email: _email.text.trim(), role: _role);
-    await LocalStorageService.saveProfile(user);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Profile saved')));
+  Future<void> _loadUser() async {
+    setState(() => _user =
+        UserModel(
+          uid: "student001",
+          name: "Demo Student",
+          email: "student@example.com",
+          role: "student",
+          subject: "Mathematics",
+          photoUrl: "assets/images/default_student.png",
+          bio:
+          "Dedicated learner who enjoys studying and improving every day. Passionate about academic growth and personal development.",
+        ));
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return Center(child: CircularProgressIndicator());
-    return Padding(
-      padding: EdgeInsets.all(12),
-      child: Column(
+    if (_user == null) {
+      return Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    final student = _user!;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Profile"),
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: EdgeInsets.all(16),
         children: [
-          TextField(controller: _name, decoration: InputDecoration(labelText: 'Full name')),
+          Center(
+            child: CircleAvatar(
+              radius: 55,
+              backgroundImage: AssetImage(student.photoUrl),
+              backgroundColor: Colors.grey[300],
+            ),
+          ),
+
+          SizedBox(height: 20),
+
+          /// Student Name
+          Center(
+            child: Text(
+              student.name,
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+          ),
+
           SizedBox(height: 8),
-          TextField(controller: _email, decoration: InputDecoration(labelText: 'Email')),
-          SizedBox(height: 8),
-          Row(children: [
-            Text('Role: '),
-            SizedBox(width: 12),
-            DropdownButton<String>(
-              value: _role,
-              items: ['student', 'tutor'].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-              onChanged: (v) => setState(()=> _role = v ?? 'student'),
-            )
-          ]),
+
+          /// Learning + School
+          Center(
+            child: Column(
+              children: [
+                Text("Subject: ${student.subject}",
+                    style: TextStyle(fontSize: 16)),
+              ],
+            ),
+          ),
+
+          SizedBox(height: 20),
+
+          Divider(),
+
           SizedBox(height: 16),
-          ElevatedButton(onPressed: _save, child: Text('Save Profile'))
+
+          /// Bio Section
+          Text(
+            "Bio",
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+
+          SizedBox(height: 8),
+
+          Text(
+            student.bio.isNotEmpty
+                ? student.bio
+                : "No bio added yet.",
+            style: TextStyle(fontSize: 15, height: 1.4),
+          ),
+
+          SizedBox(height: 40),
         ],
       ),
     );

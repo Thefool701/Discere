@@ -17,7 +17,7 @@ class _MainNavigationState extends State<MainNavigation> {
     HomeScreen(),      // Dashboard or summary
     ConnectScreen(),   // Matching UI
     ProfileScreen(),   // Editable profile
-    SessionScreen(),   // Booking history
+    SessionsScreen(),   // Booking history
     SettingsScreen(),  // Settings
   ];
 

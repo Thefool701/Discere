@@ -91,7 +91,7 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
 
             // Subject dropdown (student can pick which subject to book)
             DropdownButtonFormField<String>(
-              value: _selectedSubject,
+              initialValue: _selectedSubject,
               items: subjects.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
               onChanged: (v) => setState(() => _selectedSubject = v),
               decoration: InputDecoration(labelText: 'Subject', border: OutlineInputBorder(borderRadius: BorderRadius.circular(8))),

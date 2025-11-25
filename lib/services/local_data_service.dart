@@ -1,109 +1,96 @@
 // lib/services/local_data_service.dart
 import '../models/tutor_model.dart';
+import 'dart:math';
 
 class LocalDataService {
-  // This returns 100 sample tutors.
-  // Profile pictures are expected at: assets/images/tutors/t1.jpg ... t100.jpg
+  static List<String> csvNames = [
+    "Mark Anthony Garcia","Jenny Rose Santos","Michael Reyes","Kristine Joy Cruz",
+    "John Paul Bautista","Mary Grace Lopez","David Mendoza","Sarah Flores",
+    "Ryan Gonzales","Jessica Hernandez","Kevin Perez","Michelle Castillo",
+    "Christian Ramos","Angela Diaz","Patrick Rivera","Kimberly Torres",
+    "Eric Villanueva","Bea Lim","Francis Tan","Jasmine Ong","Gabriel Aquino",
+    "Hannah Ocampo","Ivan Delos Santos","Lara Pascual","Miguel Evangelista",
+    "Nina Soriano","Oliver Fernandez","Paula Valenzuela","Rafael De Leon",
+    "Sofia Espinoza","Tristan Morales","Uriel Navarro","Vicky Rosales",
+    "William Mercado","Xyla Cordero","Yael Tolentino","Zack Samson",
+    "Aaron Aguilar","Bianca Ferrer","Carl Bustamante","Donna Pineda",
+    "Edward Salvador","Faye Manalo","Gino Domingo","Hazel Enriquez",
+    "Ian Miranda","Julia Zamora","Kyle Arevalo","Liam Beltran","Mia Co",
+    "Nathan David","Olivia Gomez","Peter Salas","Quinn Villamor",
+    "Rose Ann Ibarra","Sam Imperial","Tina Santiago","Ulysses Fausto",
+    "Victor Magno","Wendy Solis","Xavier Noceda","Yvonne Rebadulla",
+    "Zeke Palencia","Alex Crisostomo","Bella Narciso","Cesar Baldo",
+    "Diana Bragais","Edgar Clutario","Fiona Lotivio","George Marbella",
+    "Helen Orobia","Iris Pavercio","Jake Quising","Kathy Rances",
+    "Leo Sedrome","Mina Tanda","Nico Ursua","Oscar Vibar","Pia Watiwat",
+    "Quincy Yanzon","Renz Ziga","Steve Alcera","Tess Barrameda",
+    "Uno Calleja","Vina Daep","Will Espinas","Xena Florin","Yuri Guanzon",
+    "Zandro Nunez","Arthur Jaucian","Ben Karingal","Crisanto Llagas",
+    "Dina Madrona","Elena Nunez","Fred Olaybal","Greg Padre",
+    "Hans Quintano","Ivan Rabulan","Jose Salceda","Karen Villareal",
+    "Luis Gomez","Maria Belen","Nestor Dy","Ophelia Cruz","Paolo Luces",
+    "Queenie Reyes","Rico Pante","Sheila Tuazon","Tom Vergara",
+    "Ursula Go","Vince Solano","Winnie Lat","Xander Bilaos","Yara Moral",
+    "Zandro Nunez"
+  ];
+
+  static List<String> universities = [
+    "Bicol University", "UST-Legazpi", "Divine World College",
+    "Tabaco College", "Polangui Community College",
+    "Tiwi Community College", "Forbes College", "STI College",
+    "Computer Arts and Technological College Inc.", "Tanchuling College"
+  ];
+
+  static List<String> subjectPool = [
+    "Math","English","Science","Physics","Chemistry","Biology",
+    "Filipino","History","Computer Science","Statistics",
+    "Accounting","Arts","Economics"
+  ];
+
+  static List<String> availabilityPool = [
+    'Mon morning','Tue morning','Wed morning','Thu morning','Fri morning',
+    'Mon afternoon','Tue afternoon','Wed afternoon','Thu afternoon','Fri afternoon',
+    'Sat morning','Sat afternoon','Sun morning','Sun afternoon'
+  ];
+
+  static Random rand = Random();
+
   static List<TutorModel> sampleTutors() {
-    final names = <String>[
-      "Ana Reyes","Mark Santos","Liza Cruz","John Doe","Maria Lopez","Jose Hernandez",
-      "Carmela Garcia","Ramon Bautista","Grace Ramos","Miguel Alcantara","Patricia Navarro",
-      "Daniel Flores","Isabella Reyes","Francis Dela Cruz","Kristina Uy","Edgar Mendoza",
-      "Nina Villanueva","Victor Perez","Jocelyn Tan","Carlos Gutierrez","Rowena Aquino",
-      "Raul Santos","Angelica Serrano","Paolo Velasco","Monica dela Rosa","Erik Samson",
-      "Diane Ocampo","Brandon Lim","Rosa Castillo","Hector Gonzales","Clara Morales",
-      "Samuel Navarro","Leah Fernandez","Noel Santiago","Shiela Magno","Ivan Torres",
-      "Maya Fernandez","Julian Reyes","Rico Bautista","Karen Salazar","Lorenzo Matias",
-      "Sofia Rivera","Toby Arce","Elena Soriano","Gary dela Cruz","Mabel Ordonez",
-      "Ethan Delos Santos","Bianca Vergara","Ruben Padilla","Tina Mercado","Adrian Flores",
-      "Olivia Santos","Benjie Ramos","Cecilia Manalo","Daryl Pineda","Marlon Alejandrino",
-      "Fiona Lim","Hannah Javier","Ian Castro","Joanna Sy","Kelvin Ong",
-      "Lourdes Pascual","Mikael Gonzales","Nora Buenaventura","Oscar Caballero","Paula Esteban",
-      "Quinn dela Vega","Rhea Almeda","Stefan Magsaysay","Trisha Ramos","Ulysses Navarro",
-      "Vera Morales","Wesley Capili","Xander Aquino","Yasmin Cortez","Zaldy Alcantara",
-      "Abigail Tan","Bryan Velasco","Carina Galvez","Dexter Romualdez","Eileen Santos",
-      "Fabian Cruz","Gina Rivera","Hugo Santiago","Ivy Soriano","Jared Montoya",
-      "Kara del Rosario","Liam Morales","Megan Pacheco","Nestor Cordero","Ophelia Diaz",
-      "Pierre Navarro","Queenie Llamas","Rex Bautista","Selena Ortiz","Tony Lozano",
-      "Una Ramos","Vince De Guzman","Winnie Chavez","Ximena Ramos","Yuri Santos","Zara Mallari"
-    ];
-
-    // A small pool of subjects to assign intelligently
-    final subjectsPool = [
-      ['Math'],
-      ['Physics'],
-      ['Chemistry'],
-      ['Biology'],
-      ['English'],
-      ['Filipino'],
-      ['Computer Science'],
-      ['History'],
-      ['Economics'],
-      ['Accounting'],
-      ['Communication'],
-      ['Statistics']
-    ];
-
-    // Common availability slots
-    final availPool = [
-      'Mon morning','Mon afternoon','Tue morning','Tue afternoon',
-      'Wed morning','Wed afternoon','Thu morning','Thu afternoon',
-      'Fri morning','Fri afternoon','Sat morning','Sat afternoon',
-      'Sun morning','Sun afternoon','Weeknights'
-    ];
-
-    // Helper deterministic generator based on string hash to keep values stable
-    int stableHash(String s) {
-      // simple deterministic hash
-      int h = 0;
-      for (int i = 0; i < s.length; i++) {
-        h = (h * 31 + s.codeUnitAt(i)) & 0x7fffffff;
-      }
-      return h;
-    }
-
     List<TutorModel> tutors = [];
-    for (var i = 0; i < names.length; i++) {
-      final idx = i + 1;
-      final name = names[i];
-      final h = stableHash(name + idx.toString());
 
-      // subjects: pick 1 or 2 subjects deterministically
-      final sIdx = h % subjectsPool.length;
-      final second = ((h ~/ 7) % 2) == 0 ? null : ( (h ~/ 11) % subjectsPool.length );
-      List<String> subjects = List.from(subjectsPool[sIdx]);
-      if (second != null && second != sIdx) {
-        subjects.addAll(subjectsPool[second]);
+    for (int i = 0; i < csvNames.length; i++) {
+      final name = csvNames[i];
+
+      // pick random 3–5 subjects
+      List<String> subjects = [];
+      subjects.add(subjectPool[rand.nextInt(subjectPool.length)]);
+
+      int extraCount = 2 + rand.nextInt(3);
+      for (int j = 0; j < extraCount; j++) {
+        subjects.add(subjectPool[rand.nextInt(subjectPool.length)]);
       }
 
-      // availability: pick 2-4 slots
-      final availCount = 2 + (h % 3); // 2-4
-      final availability = <String>{};
-      int pickBase = (h ~/ 3);
-      for (int a = 0; a < availCount; a++) {
-        availability.add(availPool[(pickBase + a) % availPool.length]);
-      }
+      // remove duplicates
+      subjects = subjects.toSet().toList();
 
-      // rating: 4.0 - 5.0
-      final rating = 4.0 + ((h % 101) / 100.0); // 4.00 to 5.01 -> clamp to 5.0
-      final ratingClamped = rating > 5.0 ? 5.0 : double.parse(rating.toStringAsFixed(2));
+      // pick 2–4 availability slots
+      List<String> availability = [];
+      int availCount = 2 + rand.nextInt(3);
+      availability = (availabilityPool..shuffle()).take(availCount).toList();
 
-      // price: 50 - 200 (in local currency)
-      final price = 50 + (h % 151); // 50..200
-
-      // volunteer: roughly 1 in 6
-      final volunteer = (h % 6) == 0;
-
-      tutors.add(TutorModel(
-        id: 't$idx',
-        name: name,
-        profilePictureUrl: 'assets/images/tutors/t$idx.jpg',
-        subjects: subjects,
-        availability: availability.toList(),
-        rating: ratingClamped,
-        pricePerHour: price.toDouble(),
-        volunteer: volunteer,
-      ));
+      tutors.add(
+        TutorModel(
+          id: "t${i+1}",
+          name: name,
+          profilePictureUrl: "assets/images/tutors/t${i+1}.jpg",
+          subjects: subjects,
+          availability: availability,
+          rating: 4 + rand.nextDouble(),
+          pricePerHour: (80 + rand.nextInt(150)).toDouble(),
+          volunteer: rand.nextBool(),
+          university: universities[rand.nextInt(universities.length)],
+        ),
+      );
     }
 
     return tutors;

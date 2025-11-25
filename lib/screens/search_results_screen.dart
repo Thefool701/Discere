@@ -2,7 +2,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/matching_service.dart';
-import '../models/tutor_model.dart';
 import 'tutor_detail_screen.dart';
 
 class SearchResultsScreen extends StatefulWidget {

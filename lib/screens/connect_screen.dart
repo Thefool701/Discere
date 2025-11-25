@@ -1,5 +1,4 @@
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 import '../services/local_data_service.dart';
 import '../models/tutor_model.dart';
@@ -21,69 +20,166 @@ class _ConnectScreenState extends State<ConnectScreen> {
 
   List<TutorModel> _getActiveTutors() {
     final allTutors = LocalDataService.sampleTutors();
-    // Shuffle the list to get a random selection
     allTutors.shuffle();
-    // Return the first 3 tutors, or fewer if the list is smaller
-    return allTutors.take(3).toList();
+    return allTutors.take(4).toList();
   }
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
-      // AppBar is managed by MainNavigation; keep body only
       body: SafeArea(
         child: Column(
           children: [
-            // Header for Messages
+            // HEADER
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
               child: Row(
                 children: [
-                  Text('Messages', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  Text(
+                    "Messages",
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
                   Spacer(),
-                  Icon(Icons.chat_bubble_outline),
+                  Icon(Icons.chat_bubble_outline, size: 26),
                 ],
               ),
             ),
 
             Divider(height: 1),
 
-            // Chat list
+            // CHAT LIST
             Expanded(
-              child: ListView.builder(
+              child: ListView.separated(
                 itemCount: _tutors.length,
+                separatorBuilder: (_, __) => Divider(height: 1),
                 itemBuilder: (context, index) {
                   final t = _tutors[index];
-                  final lastMsg = "Hi ${t.name.split(' ').first}, are you available for ${t.subjects.isNotEmpty ? t.subjects[0] : 'a session'}?";
-                  final subtitle = "${t.subjects.join(', ')} • ${t.rating.toStringAsFixed(1)} ★";
-                  final unreadCount = Random().nextInt(3) + 1;
+                  final subject =
+                  t.subjects.isNotEmpty ? t.subjects[0] : "the subject";
 
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundImage: AssetImage(t.profilePictureUrl),
-                      backgroundColor: Colors.grey[200],
-                      child: t.profilePictureUrl.isEmpty ? Text(t.name[0]) : null,
-                    ),
-                    title: Text(t.name, style: TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('2:41 PM', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
-                        SizedBox(height: 6),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(color: Colors.blueAccent, borderRadius: BorderRadius.circular(12)),
-                          child: Text(unreadCount.toString(), style: TextStyle(color: Colors.white, fontSize: 12)),
-                        )
-                      ],
-                    ),
+                  // Student-initiated message preview
+                  final previewMsg =
+                      "Hi ${t.name.split(' ').first}, are you available to teach $subject?";
+
+                  final subtitle =
+                      "$subject • ${t.rating.toStringAsFixed(1)} ★ • ${t.volunteer ? "Volunteer" : "Paid"}";
+
+                  final unreadCount = Random().nextInt(3);
+
+                  return InkWell(
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => ChatConversationScreen(tutor: t)),
+                        MaterialPageRoute(
+                          builder: (_) => ChatConversationScreen(tutor: t),
+                        ),
                       );
                     },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          // Profile Photo
+                          CircleAvatar(
+                            radius: 26,
+                            backgroundImage: AssetImage(t.profilePictureUrl),
+                            backgroundColor: Colors.grey[300],
+                            child: t.profilePictureUrl.isEmpty
+                                ? Text(
+                              t.name[0].toUpperCase(),
+                              style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold),
+                            )
+                                : null,
+                          ),
+
+                          SizedBox(width: 14),
+
+                          // Name + Subject + Message
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  t.name,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+
+                                SizedBox(height: 4),
+
+                                Text(
+                                  subtitle,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Colors.grey[600],
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+
+                                SizedBox(height: 6),
+
+                                Text(
+                                  previewMsg,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Colors.grey[800],
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          SizedBox(width: 10),
+
+                          // Time + Unread badge
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                "2:41 PM",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[600],
+                                ),
+                              ),
+
+                              SizedBox(height: 8),
+
+                              if (unreadCount > 0)
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.deepPurple,
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Text(
+                                    unreadCount.toString(),
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
                   );
                 },
               ),
