@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
-import 'screens/main_home_screen.dart';
-import 'bottom_screens/home_screen.dart';
-import 'bottom_screens/profile_screen.dart';
-import 'bottom_screens/settings_screen.dart';
+import 'screens/splash_screen.dart';
+
 void main() {
-  runApp(const MyApp());
-
+  runApp(DiscereApp());
 }
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
 
+class DiscereApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Discere Tutoring App',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        useMaterial3: true,
+      ),
+      home: SplashScreen(), // <-- DO NOT REMOVE
       debugShowCheckedModeBanner: false,
-      home: MainHomeScreen(),
     );
   }
 }
