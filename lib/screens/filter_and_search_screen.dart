@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'search_loading_screen.dart';
 import '../services/matching_service.dart';
 
-
 class FilterSearchScreen extends StatefulWidget {
   @override
   State<FilterSearchScreen> createState() => _FilterSearchScreenState();
@@ -42,6 +41,23 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
   final List<String> sessionStatus = ["Available", "In-Session", "Away", "All"];
   final List<String> teachingMode = ["Online", "In-person", "Both"];
   final List<String> sessionType = ["Individual Session", "Group Session", "Both"];
+
+  void _showError(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: Colors.redAccent,
+      ),
+    );
+  }
+
+  bool _noFiltersChosen() {
+    return selectedCourses.isEmpty &&
+        selectedAreas.isEmpty &&
+        selectedSessionStatus == null &&
+        selectedTeachingMode == null &&
+        selectedSessionType == null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +133,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
 
             SizedBox(height: 40),
 
-            /// BUTTONS (Back & Find)
+            /// BUTTONS
             Row(
               children: [
                 _roundedButton(
@@ -130,6 +146,28 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
                   label: "Find",
                   color: purple,
                   onTap: () {
+                    /// -----------------------------
+                    /// VALIDATION CHECKS
+                    /// -----------------------------
+
+                    if (_noFiltersChosen()) {
+                      _showError("Please choose at least one filter option before searching.");
+                      return;
+                    }
+
+                    if (selectedCourses.isEmpty) {
+                      _showError("Please select at least one course.");
+                      return;
+                    }
+                    if (selectedAreas.isEmpty) {
+                      _showError("Please select at least one local area.");
+                      return;
+                    }
+
+
+                    /// -----------------------------
+                    /// PROCEED TO SEARCH
+                    /// -----------------------------
                     final criteria = FilterCriteria(
                       courses: selectedCourses,
                       localAreas: selectedAreas,
@@ -149,7 +187,6 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
 
             SizedBox(height: 30),
 
-            /// LOGO
             Center(
               child: Image.asset(
                 "assets/images/DiscereLogoB.png",
@@ -167,7 +204,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
   }
 
   // ----------------------------------------
-  // DROPDOWN SECTION CONTAINER
+  // DROPDOWN SECTION
   // ----------------------------------------
   Widget _dropdownButton({
     required String label,
@@ -191,8 +228,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
               children: [
                 Expanded(
                   child: Text(label,
-                      style:
-                      TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
                 Icon(
                   expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
@@ -202,7 +238,6 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
             ),
           ),
 
-          /// EXPANDED CONTENT
           AnimatedSwitcher(
             duration: Duration(milliseconds: 250),
             child: expanded
@@ -218,7 +253,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
   }
 
   // ----------------------------------------
-  // MULTI-SELECT CHIPS
+  // MULTI-SELECT
   // ----------------------------------------
   Widget _multiSelectList(List<String> options, List<String> selectedValues) {
     return Wrap(
@@ -243,7 +278,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
   }
 
   // ----------------------------------------
-  // SINGLE-SELECT CHIPS
+  // SINGLE-SELECT
   // ----------------------------------------
   Widget _singleSelectList(
       List<String> options, String? selectedValue, Function(String) onChanged) {
@@ -262,7 +297,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
   }
 
   // ----------------------------------------
-  // BOTTOM BUTTONS
+  // BUTTON
   // ----------------------------------------
   Widget _roundedButton({
     required String label,

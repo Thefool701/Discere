@@ -1,6 +1,6 @@
 // lib/screens/rate_tutor_screen.dart
 import 'package:flutter/material.dart';
-import '../models/tutor_model.dart';
+import 'package:discere_tutoring_app/models/tutor_model.dart';
 
 class RateTutorScreen extends StatefulWidget {
   final TutorModel tutor;

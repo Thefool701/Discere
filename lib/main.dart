@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
+import 'screens/session_screen.dart';
 
 void main() {
   runApp(DiscereApp());
@@ -15,6 +16,9 @@ class DiscereApp extends StatelessWidget {
         useMaterial3: true,
       ),
       home: SplashScreen(), // <-- DO NOT REMOVE
+      routes: {
+        '/sessions': (context) => SessionsScreen(),
+      },
       debugShowCheckedModeBanner: false,
     );
   }

@@ -25,15 +25,15 @@ class TutorListScreen extends StatelessWidget {
       body: tutors.isEmpty
           ? Center(child: Text('No tutors found matching your criteria.'))
           : ListView.builder(
-              itemCount: tutors.length,
-              itemBuilder: (_, i) {
-                final t = tutors[i];
-                return TutorItem(
-                  tutor: t,
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TutorDetailScreen(tutor: t))),
-                );
-              },
-            ),
+        itemCount: tutors.length,
+        itemBuilder: (_, i) {
+          final t = tutors[i];
+          return TutorItem(
+            tutor: t,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => TutorDetailScreen(tutor: t))),
+          );
+        },
+      ),
     );
   }
 }

@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../services/local_data_service.dart';
 import '../services/matching_service.dart';
 import 'search_results_screen.dart';
 
@@ -47,7 +48,7 @@ class _SearchLoadingScreenState extends State<SearchLoadingScreen> with SingleTi
 
   // compute runs in isolate via compute()
   static List<MatchResult> _computeMatch(FilterCriteria criteria) {
-    return MatchingService.runMatchingWithLocalData(criteria);
+    return MatchingService.matchHybrid(LocalDataService.sampleTutors(), criteria);
   }
 
   @override

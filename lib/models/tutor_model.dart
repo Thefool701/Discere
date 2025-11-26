@@ -8,9 +8,12 @@ class TutorModel {
   final double rating;
   final double pricePerHour;
   final bool volunteer;
+  final String? bio;
+
 
   // NEW:
   final String university;
+  final String? location;
 
   TutorModel({
     required this.id,
@@ -22,6 +25,8 @@ class TutorModel {
     required this.pricePerHour,
     required this.volunteer,
     required this.university,
+    this.bio,
+    this.location,
   });
 
   Map<String, dynamic> toMap() => {
@@ -34,9 +39,14 @@ class TutorModel {
     'pricePerHour': pricePerHour,
     'volunteer': volunteer,
     'university': university,
+    'bio': bio,
+    'location': location,
   };
 
-  factory TutorModel.fromMap(Map<String, dynamic> map) {
+  factory TutorModel.fromMap(Map<String, dynamic>? map) {
+    if (map == null) {
+      throw ArgumentError("map cannot be null");
+    }
     return TutorModel(
       id: map['id'],
       name: map['name'],
@@ -47,6 +57,8 @@ class TutorModel {
       pricePerHour: map['pricePerHour'],
       volunteer: map['volunteer'],
       university: map['university'],
+      bio: map['bio'],
+      location: map['location'],
     );
   }
 }

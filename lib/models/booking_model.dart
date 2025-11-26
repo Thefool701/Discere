@@ -7,7 +7,8 @@ class BookingModel {
   final String date;
   final String time;
   final double price;
-  final String status; // pending / confirmed / completed
+  final int sessionCount;
+  final String status;
 
   BookingModel({
     required this.bookingId,
@@ -18,32 +19,37 @@ class BookingModel {
     required this.date,
     required this.time,
     required this.price,
-    this.status = "pending",
+    this.sessionCount = 1,
+    this.status = 'pending',
   });
 
-  factory BookingModel.fromMap(Map<String, dynamic> m) {
-    return BookingModel(
-      bookingId: m['bookingId'] ?? '',
-      tutorId: m['tutorId'] ?? '',
-      tutorName: m['tutorName'] ?? '',
-      studentName: m['studentName'] ?? '',
-      subject: m['subject'] ?? '',
-      date: m['date'] ?? '',
-      time: m['time'] ?? '',
-      price: (m['price'] is num) ? (m['price'] as num).toDouble() : double.tryParse(m['price'].toString()) ?? 0.0,
-      status: m['status'] ?? 'pending',
-    );
+  Map<String, dynamic> toMap() {
+    return {
+      'bookingId': bookingId,
+      'tutorId': tutorId,
+      'tutorName': tutorName,
+      'studentName': studentName,
+      'subject': subject,
+      'date': date,
+      'time': time,
+      'price': price,
+      'sessionCount': sessionCount,
+      'status': status,
+    };
   }
 
-  Map<String, dynamic> toMap() => {
-    'bookingId': bookingId,
-    'tutorId': tutorId,
-    'tutorName': tutorName,
-    'studentName': studentName,
-    'subject': subject,
-    'date': date,
-    'time': time,
-    'price': price,
-    'status': status,
-  };
+  factory BookingModel.fromMap(Map<String, dynamic> map) {
+    return BookingModel(
+      bookingId: map['bookingId'],
+      tutorId: map['tutorId'],
+      tutorName: map['tutorName'],
+      studentName: map['studentName'],
+      subject: map['subject'],
+      date: map['date'],
+      time: map['time'],
+      price: (map['price'] as num).toDouble(),
+      sessionCount: map['sessionCount'] ?? 1,
+      status: map['status'] ?? 'pending',
+    );
+  }
 }

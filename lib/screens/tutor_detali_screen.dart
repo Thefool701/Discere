@@ -1,9 +1,9 @@
 // lib/screens/tutor_detail_screen.dart
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../models/tutor_model.dart';
-import 'booking_screen.dart';
+import 'package:discere_tutoring_app/models/tutor_model.dart';
 import 'chat_screen.dart';
+import 'booking_screen.dart';
 
 class TutorDetailScreen extends StatelessWidget {
   final TutorModel tutor;
@@ -38,7 +38,7 @@ class TutorDetailScreen extends StatelessWidget {
               child: ElevatedButton(
                 child: Text('Book Session'),
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => BookingScreen(tutor: tutor)));
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => BookSessionScreen(tutor: tutor)));
                 },
               ),
             ),

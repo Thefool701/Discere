@@ -1,5 +1,5 @@
 // lib/services/local_data_service.dart
-import '../models/tutor_model.dart';
+import 'package:discere_tutoring_app/models/tutor_model.dart';
 import 'dart:math';
 
 class LocalDataService {
@@ -53,6 +53,11 @@ class LocalDataService {
     'Sat morning','Sat afternoon','Sun morning','Sun afternoon'
   ];
 
+  static List<String> locations = [
+    "Legazpi City", "Tabaco City", "Ligao City", "Sorsogon City", "Naga City", "Iriga City",
+    "Daraga", "Polangui", "Libon", "Oas", "Tiwi"
+  ];
+
   static Random rand = Random();
 
   static List<TutorModel> sampleTutors() {
@@ -89,10 +94,15 @@ class LocalDataService {
           pricePerHour: (80 + rand.nextInt(150)).toDouble(),
           volunteer: rand.nextBool(),
           university: universities[rand.nextInt(universities.length)],
+          location: locations[rand.nextInt(locations.length)],
         ),
       );
     }
 
     return tutors;
+  }
+
+  static TutorModel getTutorById(String tutorId) {
+    return sampleTutors().firstWhere((tutor) => tutor.id == tutorId);
   }
 }

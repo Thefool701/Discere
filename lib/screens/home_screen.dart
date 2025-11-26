@@ -1,8 +1,8 @@
 // lib/screens/home_screen.dart
 import 'package:flutter/material.dart';
-import '../services/local_data_service.dart';
-import '../models/tutor_model.dart';
-import 'filter_and_search_screen.dart';
+import 'package:discere_tutoring_app/services/local_data_service.dart';
+import 'package:discere_tutoring_app/models/tutor_model.dart';
+import 'package:discere_tutoring_app/screens/filter_and_search_screen.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -114,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           duration: Duration(milliseconds: 300),
                           padding: EdgeInsets.symmetric(horizontal: 12, vertical: _expanded ? 16 : 12),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.12),
+                            color: Colors.white.withAlpha(31),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Column(
@@ -291,12 +291,12 @@ class _TutorRecommendationCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
-          gradient: LinearGradient(colors: [g1.withOpacity(0.95), g2.withOpacity(0.95)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(colors: [g1.withAlpha(242), g2.withAlpha(242)], begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
         padding: EdgeInsets.all(12),
         child: Row(
           children: [
-            CircleAvatar(radius: 24, backgroundColor: Colors.white.withOpacity(0.18), child: Text(tutor.name.isNotEmpty ? tutor.name[0] : '?')),
+            CircleAvatar(radius: 24, backgroundColor: Colors.white.withAlpha(46), child: Text(tutor.name.isNotEmpty ? tutor.name[0] : '?')),
             SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

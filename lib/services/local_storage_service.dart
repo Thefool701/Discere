@@ -1,8 +1,8 @@
 // lib/services/local_storage_service.dart
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/booking_model.dart';
-import '../models/user_model.dart';
+import 'package:discere_tutoring_app/models/booking_model.dart';
+import 'package:discere_tutoring_app/models/user_model.dart';
 
 class LocalStorageService {
   static const _bookingsKey = 'discere_bookings';

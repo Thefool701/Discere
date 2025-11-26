@@ -1,6 +1,6 @@
 // lib/screens/profile_screen.dart
 import 'package:flutter/material.dart';
-import '../models/user_model.dart';
+import 'package:discere_tutoring_app/models/user_model.dart';
 
 class ProfileScreen extends StatefulWidget {
   @override
