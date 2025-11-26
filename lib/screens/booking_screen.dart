@@ -31,7 +31,8 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(context: context, initialTime: TimeOfDay.now());
+    final picked =
+        await showTimePicker(context: context, initialTime: TimeOfDay.now());
     if (picked != null) setState(() => _selectedTime = picked);
   }
 
@@ -40,8 +41,8 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
         _selectedDate == null ||
         _selectedTime == null ||
         !_paymentSelected) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Please complete all fields and choose payment')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Please complete all fields and choose payment')));
       return;
     }
 
@@ -51,8 +52,10 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
       tutorName: widget.tutor.name,
       studentName: 'Demo Student',
       subject: _selectedSubject!,
-      date: '${_selectedDate!.year}-${_selectedDate!.month.toString().padLeft(2, '0')}-${_selectedDate!.day.toString().padLeft(2, '0')}',
-      time: '${_selectedTime!.hour.toString().padLeft(2, '0')}:${_selectedTime!.minute.toString().padLeft(2, '0')}',
+      date:
+          '${_selectedDate!.year}-${_selectedDate!.month.toString().padLeft(2, '0')}-${_selectedDate!.day.toString().padLeft(2, '0')}',
+      time:
+          '${_selectedTime!.hour.toString().padLeft(2, '0')}:${_selectedTime!.minute.toString().padLeft(2, '0')}',
       price: widget.tutor.pricePerHour,
       sessionCount: 1,
       status: 'confirmed',
@@ -69,7 +72,8 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final subjects = widget.tutor.subjects.isNotEmpty ? widget.tutor.subjects : ['General'];
+    final subjects =
+        widget.tutor.subjects.isNotEmpty ? widget.tutor.subjects : ['General'];
 
     return Scaffold(
       appBar: AppBar(title: Text('Book Session'), centerTitle: true),
@@ -88,21 +92,21 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
                 ),
               ),
             ),
-
             SizedBox(height: 18),
-
             Row(
               children: [
                 CircleAvatar(
                     radius: 36,
-                    backgroundImage: AssetImage(widget.tutor.profilePictureUrl)),
+                    backgroundImage:
+                        AssetImage(widget.tutor.profilePictureUrl)),
                 SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(widget.tutor.name,
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          style: TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold)),
                       SizedBox(height: 4),
                       Text('Subjects: ${subjects.join(', ')}'),
                       SizedBox(height: 6),
@@ -115,29 +119,26 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
                 )
               ],
             ),
-
             SizedBox(height: 22),
-
             Align(
               alignment: Alignment.centerLeft,
               child: Text('Session Details',
                   style: TextStyle(fontWeight: FontWeight.bold)),
             ),
-
             SizedBox(height: 10),
-
             DropdownButtonFormField<String>(
-              value: _selectedSubject,
-              items: subjects.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
+              initialValue: _selectedSubject,
+              items: subjects
+                  .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                  .toList(),
               onChanged: (v) => setState(() => _selectedSubject = v),
               decoration: InputDecoration(
                 labelText: 'Subject',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
-
             SizedBox(height: 12),
-
             Row(
               children: [
                 Expanded(
@@ -163,26 +164,25 @@ class _BookSessionScreenState extends State<BookSessionScreen> {
                 ),
               ],
             ),
-
             SizedBox(height: 16),
-
             ListTile(
               title: Text('Payment'),
-              subtitle: Text(
-                  _paymentSelected ? 'Card ending •••• 4242' : 'Select payment method'),
+              subtitle: Text(_paymentSelected
+                  ? 'Card ending •••• 4242'
+                  : 'Select payment method'),
               trailing: ElevatedButton(
-                onPressed: () => setState(() => _paymentSelected = !_paymentSelected),
+                onPressed: () =>
+                    setState(() => _paymentSelected = !_paymentSelected),
                 child: Text(_paymentSelected ? 'Change' : 'Choose'),
               ),
             ),
-
             Spacer(),
-
             ElevatedButton(
               onPressed: _confirmAndPay,
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 52),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
               ),
               child: Text('Confirm & Pay', style: TextStyle(fontSize: 16)),
             ),
