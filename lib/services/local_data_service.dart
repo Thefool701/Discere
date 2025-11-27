@@ -1,6 +1,5 @@
 // lib/services/local_data_service.dart
 import 'package:discere_tutoring_app/models/tutor_model.dart';
-import 'dart:math';
 
 class LocalDataService {
   static List<String> csvNames = [
@@ -54,47 +53,54 @@ class LocalDataService {
   ];
 
   static List<String> locations = [
-    "Legazpi City", "Tabaco City", "Ligao City", "Sorsogon City", "Naga City", "Iriga City",
-    "Daraga", "Polangui", "Libon", "Oas", "Tiwi"
+    "Legazpi City", "Tabaco City", "Ligao City", "Sorsogon City",
+    "Naga City", "Iriga City", "Daraga", "Polangui",
+    "Libon", "Oas", "Tiwi"
   ];
 
-  static Random rand = Random();
+  /// Stable hash generator
+  static int _stableHash(String s) {
+    int h = 0;
+    for (int i = 0; i < s.length; i++) {
+      h = (h * 37 + s.codeUnitAt(i)) & 0x7fffffff;
+    }
+    return h;
+  }
 
+  /// Generate completely deterministic tutors
   static List<TutorModel> sampleTutors() {
     List<TutorModel> tutors = [];
 
     for (int i = 0; i < csvNames.length; i++) {
       final name = csvNames[i];
 
-      // pick random 3–5 subjects
+      // Deterministic subject selection
       List<String> subjects = [];
-      subjects.add(subjectPool[rand.nextInt(subjectPool.length)]);
+      subjects.add(subjectPool[i % subjectPool.length]);
+      subjects.add(subjectPool[(i + 3) % subjectPool.length]);
+      subjects.add(subjectPool[(i + 5) % subjectPool.length]);
 
-      int extraCount = 2 + rand.nextInt(3);
-      for (int j = 0; j < extraCount; j++) {
-        subjects.add(subjectPool[rand.nextInt(subjectPool.length)]);
-      }
+      // Deterministic availability
+      List<String> availability = [
+        availabilityPool[i % availabilityPool.length],
+        availabilityPool[(i + 7) % availabilityPool.length],
+      ];
 
-      // remove duplicates
-      subjects = subjects.toSet().toList();
-
-      // pick 2–4 availability slots
-      List<String> availability = [];
-      int availCount = 2 + rand.nextInt(3);
-      availability = (availabilityPool..shuffle()).take(availCount).toList();
+      // Deterministic location
+      final loc = locations[_stableHash(name) % locations.length];
 
       tutors.add(
         TutorModel(
           id: "t${i+1}",
           name: name,
           profilePictureUrl: "assets/images/tutors/t${i+1}.jpg",
-          subjects: subjects,
+          subjects: subjects.toSet().toList(),
           availability: availability,
-          rating: 4 + rand.nextDouble(),
-          pricePerHour: (80 + rand.nextInt(150)).toDouble(),
-          volunteer: rand.nextBool(),
-          university: universities[rand.nextInt(universities.length)],
-          location: locations[rand.nextInt(locations.length)],
+          rating: 4.0 + ((i % 10) * 0.1),
+          pricePerHour: 100 + (i % 40),
+          volunteer: (i % 2 == 0),
+          university: universities[i % universities.length],
+          location: loc,
         ),
       );
     }
@@ -103,6 +109,6 @@ class LocalDataService {
   }
 
   static TutorModel getTutorById(String tutorId) {
-    return sampleTutors().firstWhere((tutor) => tutor.id == tutorId);
+    return sampleTutors().firstWhere((t) => t.id == tutorId);
   }
 }

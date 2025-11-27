@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../services/chat_storage_service.dart';
-import 'chat_conversation_screen.dart';
+import '../services/message_storage_service.dart';
 import '../services/local_data_service.dart';
+import 'chat_conversation_screen.dart';
 
 class ConnectScreen extends StatefulWidget {
   @override
@@ -17,9 +17,39 @@ class _ConnectScreenState extends State<ConnectScreen> {
     _loadChats();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadChats(); // refresh after returning
+  }
+
   Future<void> _loadChats() async {
-    final loaded = await ChatStorageService.loadChats();
-    setState(() => chats = loaded);
+    final loaded = await MessageStorageService.loadAllChats();
+
+    // Add tutor info to each chat
+    List<Map<String, dynamic>> fixed = [];
+    for (var c in loaded) {
+      final tutor = LocalDataService.getTutorById(c["sessionId"]);
+      fixed.add({
+        "sessionId": c["sessionId"],
+        "tutorName": tutor.name,
+        "tutorId": tutor.id,
+        "tutorImage": tutor.profilePictureUrl,
+        "lastMessage": c["lastMessage"],
+        "timestamp": c["lastTimestamp"],
+      });
+    }
+
+    setState(() => chats = fixed);
+  }
+
+  Future<void> _deleteChat(String sessionId) async {
+    await MessageStorageService.deleteMessages(sessionId);
+    _loadChats();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Conversation deleted")),
+    );
   }
 
   @override
@@ -42,36 +72,79 @@ class _ConnectScreenState extends State<ConnectScreen> {
                 ],
               ),
             ),
+
             Expanded(
               child: chats.isEmpty
-                  ? Center(child: Text("No messages yet", style: TextStyle(fontSize: 16, color: Colors.grey)))
+                  ? Center(
+                child: Text(
+                  "No messages yet",
+                  style: TextStyle(fontSize: 16, color: Colors.grey),
+                ),
+              )
                   : ListView.builder(
-                      padding: EdgeInsets.all(12),
-                      itemCount: chats.length,
-                      itemBuilder: (_, i) {
-                        final c = chats[i];
-                        final tutor = LocalDataService.getTutorById(c['tutorId']);
+                padding: EdgeInsets.all(12),
+                itemCount: chats.length,
+                itemBuilder: (_, index) {
+                  final c = chats[index];
 
-                        return ListTile(
-                          leading: CircleAvatar(
-                              backgroundImage: AssetImage(tutor.profilePictureUrl)),
-                          title: Text(c['tutorName']),
-                          subtitle: Text(c['lastMessage'].isEmpty
-                              ? "Tap to start conversation"
-                              : c['lastMessage']),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => ChatConversationScreen(
-                                      tutorId: tutor.id,
-                                      tutorName: tutor.name,
-                                      tutorImage: tutor.profilePictureUrl)),
-                            );
-                          },
-                        );
-                      },
+                  return ListTile(
+                    leading: CircleAvatar(
+                      backgroundImage: AssetImage(c["tutorImage"]),
                     ),
+                    title: Text(c["tutorName"]),
+                    subtitle: Text(
+                      c["lastMessage"],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+
+                    // OPEN CHAT
+                    onTap: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ChatConversationScreen(
+                            tutorId: c["tutorId"],
+                            tutorName: c["tutorName"],
+                            tutorImage: c["tutorImage"],
+                          ),
+                        ),
+                      );
+
+                      _loadChats(); // refresh when returning
+                    },
+
+                    // DELETE CHAT
+                    onLongPress: () {
+                      showDialog(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                          title: Text("Delete conversation?"),
+                          content: Text(
+                              "This will permanently remove this chat."),
+                          actions: [
+                            TextButton(
+                              child: Text("Cancel"),
+                              onPressed: () =>
+                                  Navigator.pop(context),
+                            ),
+                            TextButton(
+                              child: Text(
+                                "Delete",
+                                style: TextStyle(color: Colors.red),
+                              ),
+                              onPressed: () {
+                                Navigator.pop(context);
+                                _deleteChat(c["sessionId"]);
+                              },
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ],
         ),

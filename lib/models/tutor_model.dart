@@ -13,7 +13,10 @@ class TutorModel {
 
   // NEW:
   final String university;
-  final String? location;
+  final String location;
+  final String? sessionStatus; // Available, In-Session, Away
+  final String? teachingMode; // Online, In-person
+  final String? sessionType; // Individual Session, Group Session
 
   TutorModel({
     required this.id,
@@ -26,7 +29,10 @@ class TutorModel {
     required this.volunteer,
     required this.university,
     this.bio,
-    this.location,
+    required this.location,
+    this.sessionStatus,
+    this.teachingMode,
+    this.sessionType,
   });
 
   Map<String, dynamic> toMap() => {
@@ -41,6 +47,9 @@ class TutorModel {
     'university': university,
     'bio': bio,
     'location': location,
+    'sessionStatus': sessionStatus,
+    'teachingMode': teachingMode,
+    'sessionType': sessionType,
   };
 
   factory TutorModel.fromMap(Map<String, dynamic>? map) {
@@ -59,6 +68,9 @@ class TutorModel {
       university: map['university'],
       bio: map['bio'],
       location: map['location'],
+      sessionStatus: map['sessionStatus'],
+      teachingMode: map['teachingMode'],
+      sessionType: map['sessionType'],
     );
   }
 }
