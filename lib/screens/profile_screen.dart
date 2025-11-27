@@ -17,16 +17,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _loadUser() async {
-    setState(() => _user =
-        UserModel(
+    setState(() => _user = UserModel(
           uid: "student001",
           name: "Demo Student",
           email: "student@example.com",
           role: "student",
           subject: "Mathematics",
-          photoUrl: "assets/images/default_student.png",
+          // Use an included logo/placeholder image for the demo student avatar
+          photoUrl: "assets/images/UserProfile.png",
           bio:
-          "Dedicated learner who enjoys studying and improving every day. Passionate about academic growth and personal development.",
+              "Dedicated learner who enjoys studying and improving every day. Passionate about academic growth and personal development.",
         ));
   }
 
@@ -92,9 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           SizedBox(height: 8),
 
           Text(
-            student.bio.isNotEmpty
-                ? student.bio
-                : "No bio added yet.",
+            student.bio.isNotEmpty ? student.bio : "No bio added yet.",
             style: TextStyle(fontSize: 15, height: 1.4),
           ),
 
