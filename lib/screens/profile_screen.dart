@@ -24,7 +24,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           role: "student",
           subject: "Mathematics",
           // Use an included logo/placeholder image for the demo student avatar
-          photoUrl: "assets/images/DiscereLogo.png",
+          photoUrl: "assets/images/UserProfile.png",
           bio:
               "Dedicated learner who enjoys studying and improving every day. Passionate about academic growth and personal development.",
         ));

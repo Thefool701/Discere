@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Image.asset("assets/images/DiscereLogoB.png", width: 550),
+        child: Image.asset("assets/images/DiscereLogoGrey.png", width: 250),
       ),
     );
   }

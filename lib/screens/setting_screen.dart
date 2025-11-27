@@ -1,6 +1,6 @@
 // lib/screens/settings_screen.dart
 import 'package:flutter/material.dart';
-import '../services/local_storage_service.dart';
+import '../services/auth_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   @override
@@ -28,27 +28,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ListTile(
                 leading: const Icon(Icons.account_box_outlined),
                 title: const Text('Account'),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _PlaceholderPage(title: 'Account', content: 'Account settings will go here.'))),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => _PlaceholderPage(
+                            title: 'Account',
+                            content: 'Account settings will go here.'))),
               ),
               ListTile(
                 leading: const Icon(Icons.info_outline),
                 title: const Text('About Us'),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _PlaceholderPage(title: 'About Us', content: 'About Discere prototype'))),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => _PlaceholderPage(
+                            title: 'About Us',
+                            content: 'About Discere prototype'))),
               ),
               ListTile(
                 leading: const Icon(Icons.star_rate_outlined),
                 title: const Text('Rate Us'),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _PlaceholderPage(title: 'Rate Us', content: 'Rate us dialog / redirect (demo)'))),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => _PlaceholderPage(
+                            title: 'Rate Us',
+                            content: 'Rate us dialog / redirect (demo)'))),
               ),
               ListTile(
                 leading: const Icon(Icons.rule),
                 title: const Text('Terms & Policies'),
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _PlaceholderPage(title: 'Terms & Policies', content: 'Terms and policies content (demo)'))),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => _PlaceholderPage(
+                            title: 'Terms & Policies',
+                            content: 'Terms and policies content (demo)'))),
               ),
               const Divider(),
               SwitchListTile(
                 title: const Text('Notifications'),
-                subtitle: const Text('Receive notifications for session updates'),
+                subtitle:
+                    const Text('Receive notifications for session updates'),
                 value: _notifications,
                 onChanged: (v) => setState(() => _notifications = v),
               ),
@@ -74,13 +95,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             right: 24,
             child: Center(
               child: ElevatedButton(
-                onPressed: () {
-                  // non functional by design - demo only
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Logout (demo) - not functional')));
+                onPressed: () async {
+                  // Sign out and return to the welcome (auth) screen
+                  await AuthService.signOut();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Signed out')));
+                  Navigator.pushNamedAndRemoveUntil(
+                      context, '/welcome', (route) => false);
                 },
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 28),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 14, horizontal: 28),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(28)),
                   elevation: 6,
                 ),
                 child: Row(
@@ -100,7 +127,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 }
 
-
 // Simple placeholder page used by many settings entries
 class _PlaceholderPage extends StatelessWidget {
   final String title;
@@ -111,7 +137,10 @@ class _PlaceholderPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(child: Padding(padding: const EdgeInsets.all(20), child: Text(content, textAlign: TextAlign.center))),
+      body: Center(
+          child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Text(content, textAlign: TextAlign.center))),
     );
   }
 }
