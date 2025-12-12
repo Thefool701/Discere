@@ -1,30 +1,41 @@
 // lib/screens/home_screen.dart
 import 'package:flutter/material.dart';
 import 'package:discere_tutoring_app/services/local_data_service.dart';
+import 'package:discere_tutoring_app/services/student_profile_service.dart';
 import 'package:discere_tutoring_app/models/tutor_model.dart';
-import 'package:discere_tutoring_app/screens/filter_and_search_screen.dart';
-
+import 'package:discere_tutoring_app/screens/search_loading_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen>
+    with SingleTickerProviderStateMixin {
   bool _expanded = false;
   late final AnimationController _arrowController;
   late final Animation<double> _arrowAnim;
 
   // sample user preview (in real app load from profile)
-  final String _studentName = "Juan Dela Cruz";
-  final String _learning = "Physics";
-  final String _school = "St. Mary's HS";
+  String _studentName = "Juan Dela Cruz";
+  String _learning = "Physics";
+  String _school = "St. Mary's HS";
 
   @override
   void initState() {
     super.initState();
-    _arrowController = AnimationController(vsync: this, duration: Duration(milliseconds: 250));
-    _arrowAnim = Tween<double>(begin: 0.0, end: 0.5).animate(CurvedAnimation(parent: _arrowController, curve: Curves.easeOut));
+    _arrowController =
+        AnimationController(vsync: this, duration: Duration(milliseconds: 250));
+    _arrowAnim = Tween<double>(begin: 0.0, end: 0.5).animate(
+        CurvedAnimation(parent: _arrowController, curve: Curves.easeOut));
+
+    // Initialize preview from student profile service (demo uid)
+    final p = StudentProfileService.getOrCreate('student001');
+    _studentName = p.name;
+    _school = p.school;
+    if (p.tags.isNotEmpty) {
+      _learning = p.tags.first;
+    }
   }
 
   @override
@@ -35,13 +46,20 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   void _toggleExpand() {
     setState(() => _expanded = !_expanded);
-    if (_expanded) _arrowController.forward(); else _arrowController.reverse();
+    if (_expanded)
+      _arrowController.forward();
+    else
+      _arrowController.reverse();
   }
 
   void _onFindTutor() {
-    // navigate to Connect screen (matching)
-    Navigator.push(context, MaterialPageRoute(builder: (_) => FilterSearchScreen()));
-
+    // New flow: go straight to content-based recommendations
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SearchLoadingScreen(interests: [_learning]),
+      ),
+    );
   }
 
   @override
@@ -70,7 +88,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       end: Alignment.bottomRight,
                       colors: [accentA, accentB],
                     ),
-                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
+                    borderRadius:
+                        BorderRadius.vertical(bottom: Radius.circular(20)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,14 +101,22 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           Container(
                             width: 36,
                             height: 36,
-                            decoration: BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
-                            child: Center(child: Text('D', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
+                            decoration: BoxDecoration(
+                                color: Colors.white24, shape: BoxShape.circle),
+                            child: Center(
+                                child: Text('D',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold))),
                           ),
                           SizedBox(width: 12),
                           Expanded(
                             child: Text(
                               'Find the best teacher\nfor your learning needs',
-                              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600),
                             ),
                           ),
                           // optional illustration image on header (from assets)
@@ -100,7 +127,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               width: 82,
                               height: 82,
                               fit: BoxFit.cover,
-                              errorBuilder: (c,e,s) => SizedBox(width:82,height:82),
+                              errorBuilder: (c, e, s) =>
+                                  SizedBox(width: 82, height: 82),
                             ),
                           )
                         ],
@@ -112,7 +140,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         onTap: _toggleExpand,
                         child: AnimatedContainer(
                           duration: Duration(milliseconds: 300),
-                          padding: EdgeInsets.symmetric(horizontal: 12, vertical: _expanded ? 16 : 12),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 12, vertical: _expanded ? 16 : 12),
                           decoration: BoxDecoration(
                             color: Colors.white.withAlpha(31),
                             borderRadius: BorderRadius.circular(12),
@@ -121,10 +150,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                             children: [
                               Row(
                                 children: [
-                                  Expanded(child: Text('Finding the best teacher for learning needs', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600))),
+                                  Expanded(
+                                      child: Text(
+                                          'Finding the best teacher for learning needs',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w600))),
                                   RotationTransition(
                                     turns: _arrowAnim,
-                                    child: Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 26),
+                                    child: Icon(Icons.keyboard_arrow_down,
+                                        color: Colors.white, size: 26),
                                   )
                                 ],
                               ),
@@ -134,15 +169,20 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                   duration: Duration(milliseconds: 300),
                                   curve: Curves.easeInOut,
                                   child: ConstrainedBox(
-                                    constraints: _expanded ? BoxConstraints() : BoxConstraints(maxHeight: 0),
+                                    constraints: _expanded
+                                        ? BoxConstraints()
+                                        : BoxConstraints(maxHeight: 0),
                                     child: Padding(
                                       padding: const EdgeInsets.only(top: 12.0),
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             "Ready to learn? Tap 'Find a Tutor' to connect with teachers who fit your needs",
-                                            style: TextStyle(color: Colors.white70, fontSize: 12),
+                                            style: TextStyle(
+                                                color: Colors.white70,
+                                                fontSize: 12),
                                           ),
                                           SizedBox(height: 10),
                                           Align(
@@ -152,11 +192,20 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                               icon: Icon(Icons.search),
                                               label: Text('Find a Tutor'),
                                               style: ElevatedButton.styleFrom(
-                                                padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                                                textStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                                                backgroundColor: Colors.deepPurple,
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 32,
+                                                    vertical: 16),
+                                                textStyle: TextStyle(
+                                                    fontSize: 18,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                                backgroundColor:
+                                                    Colors.deepPurple,
                                                 foregroundColor: Colors.white,
-                                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                                                shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            20)),
                                               ),
                                             ),
                                           )
@@ -197,7 +246,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     // Section title
                     Row(
                       children: [
-                        Text('Recommendation', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                        Text('Recommendation',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w700, fontSize: 16)),
                         SizedBox(width: 8),
                         Icon(Icons.thumb_up, color: accentA, size: 18),
                       ],
@@ -233,7 +284,8 @@ class _ProfilePreviewCard extends StatelessWidget {
   final String learning;
   final String school;
 
-  const _ProfilePreviewCard({required this.name, required this.learning, required this.school});
+  const _ProfilePreviewCard(
+      {required this.name, required this.learning, required this.school});
 
   @override
   Widget build(BuildContext context) {
@@ -253,18 +305,26 @@ class _ProfilePreviewCard extends StatelessWidget {
             CircleAvatar(
               radius: 26,
               backgroundColor: Colors.indigo.shade200,
-              child: Text(name.isNotEmpty ? name[0] : "?", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              child: Text(name.isNotEmpty ? name[0] : "?",
+                  style: TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.bold)),
             ),
             SizedBox(width: 12),
             // info
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(name, style: TextStyle(fontWeight: FontWeight.bold)),
-                SizedBox(height: 6),
-                Text('Learning: $learning', style: TextStyle(color: Colors.grey[700], fontSize: 13)),
-                SizedBox(height: 4),
-                Text('School: $school', style: TextStyle(color: Colors.grey[700], fontSize: 13)),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(name, style: TextStyle(fontWeight: FontWeight.bold)),
+                    SizedBox(height: 6),
+                    Text('Learning: $learning',
+                        style:
+                            TextStyle(color: Colors.grey[700], fontSize: 13)),
+                    SizedBox(height: 4),
+                    Text('School: $school',
+                        style:
+                            TextStyle(color: Colors.grey[700], fontSize: 13)),
+                  ]),
             ),
             Icon(Icons.person, color: Colors.grey[500]),
           ],
@@ -291,21 +351,34 @@ class _TutorRecommendationCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
-          gradient: LinearGradient(colors: [g1.withAlpha(242), g2.withAlpha(242)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(
+              colors: [g1.withAlpha(242), g2.withAlpha(242)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight),
         ),
         padding: EdgeInsets.all(12),
         child: Row(
           children: [
-            CircleAvatar(radius: 24, backgroundColor: Colors.white.withAlpha(46), child: Text(tutor.name.isNotEmpty ? tutor.name[0] : '?')),
+            CircleAvatar(
+                radius: 24,
+                backgroundColor: Colors.white.withAlpha(46),
+                child: Text(tutor.name.isNotEmpty ? tutor.name[0] : '?')),
             SizedBox(width: 12),
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(tutor.name, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
-                SizedBox(height: 6),
-                Text('Teaching: ${tutor.subjects.isNotEmpty ? tutor.subjects[0] : "General"}', style: TextStyle(color: Colors.white70)),
-                SizedBox(height: 4),
-                Text('School: Community Academy', style: TextStyle(color: Colors.white70)),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(tutor.name,
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: Colors.white)),
+                    SizedBox(height: 6),
+                    Text(
+                        'Teaching: ${tutor.subjects.isNotEmpty ? tutor.subjects[0] : "General"}',
+                        style: TextStyle(color: Colors.white70)),
+                    SizedBox(height: 4),
+                    Text('School: Community Academy',
+                        style: TextStyle(color: Colors.white70)),
+                  ]),
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -313,10 +386,13 @@ class _TutorRecommendationCard extends StatelessWidget {
                 Row(children: [
                   Icon(Icons.star, color: Colors.amber, size: 16),
                   SizedBox(width: 4),
-                  Text(tutor.rating.toStringAsFixed(1), style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                  Text(tutor.rating.toStringAsFixed(1),
+                      style: TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.bold)),
                 ]),
                 SizedBox(height: 8),
-                Text('₱${tutor.pricePerHour.toStringAsFixed(0)}/hr', style: TextStyle(color: Colors.white70)),
+                Text('₱${tutor.pricePerHour.toStringAsFixed(0)}/hr',
+                    style: TextStyle(color: Colors.white70)),
               ],
             )
           ],
