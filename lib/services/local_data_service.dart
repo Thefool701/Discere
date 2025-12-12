@@ -234,4 +234,42 @@ class LocalDataService {
   static TutorModel getTutorById(String tutorId) {
     return sampleTutors().firstWhere((t) => t.id == tutorId);
   }
+
+  // Live dataset (mutable) used for realtime updates
+  static List<TutorModel>? _liveTutors;
+  static final Map<String, double> popularity = {};
+
+  static List<TutorModel> getLiveTutors() {
+    _liveTutors ??= sampleTutors();
+    // initialize popularity if empty
+    if (popularity.isEmpty) {
+      for (final t in _liveTutors!) {
+        popularity[t.id] = 50.0; // mid popularity
+      }
+    }
+    return List<TutorModel>.from(_liveTutors!);
+  }
+
+  static void setLiveTutors(List<TutorModel> tutors) {
+    _liveTutors = List<TutorModel>.from(tutors);
+  }
+
+  static TutorModel updateTutorRating(TutorModel t, double newRating) {
+    return TutorModel(
+      id: t.id,
+      name: t.name,
+      profilePictureUrl: t.profilePictureUrl,
+      subjects: t.subjects,
+      availability: t.availability,
+      rating: newRating,
+      pricePerHour: t.pricePerHour,
+      volunteer: t.volunteer,
+      university: t.university,
+      bio: t.bio,
+      location: t.location,
+      sessionStatus: t.sessionStatus,
+      teachingMode: t.teachingMode,
+      sessionType: t.sessionType,
+    );
+  }
 }
